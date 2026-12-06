@@ -24,10 +24,11 @@ a.btn{display:inline-block;margin-top:8px;padding:14px 26px;border-radius:14px;b
 <p>12 ene – 5 feb · Chile</p>
 <a class="btn" id="go" href="#">Abrir la app</a>
 <p id="msg" style="font-size:13px">Entra con tu cuenta de Google.</p>
+<noscript><a class="btn" href="https://script.google.com/macros/s/AKfycbzAwSjvGqsWCaU23qK7KXUogx-b5he8_L3gBOl4FhA6x9Xyf2w1VV71RnhPurW-JKU/exec">Abrir la app</a></noscript>
 </main>
 <script>
 // Dirección /exec de la implementación de Apps Script. Vacía = aún sin configurar.
-var APP='';
+var APP='https://script.google.com/macros/s/AKfycbzAwSjvGqsWCaU23qK7KXUogx-b5he8_L3gBOl4FhA6x9Xyf2w1VV71RnhPurW-JKU/exec';
 if(APP){document.getElementById('go').href=APP;location.replace(APP);}
 else{document.getElementById('go').style.display='none';document.getElementById('msg').textContent='La app estará disponible muy pronto.';}
 </script>
