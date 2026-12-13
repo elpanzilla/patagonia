@@ -44,10 +44,12 @@ var APP='https://script.google.com/macros/s/AKfycbzAwSjvGqsWCaU23qK7KXUogx-b5he8
 // carga la página por detrás para crear el icono), se queda aquí con el logo y el botón, para que el icono sea la P.
 var instalar=/[?&]instalar\b/.test(location.search);
 var desdeInicio=/[?&]desde=inicio\b/.test(location.search);
+// Solo el iPhone/iPad carga la portada por detrás al crear el icono; en el Mac la app del Dock no se reconoce como «modo app», así que allí se abre siempre directamente.
+var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 var modoApp=false;try{modoApp=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches)}catch(e){}
 if(APP){document.getElementById('go').href=APP;
  if(instalar){document.getElementById('instalar').style.display='block';try{history.replaceState(null,'',location.pathname+'?desde=inicio')}catch(e){}}
- else if(desdeInicio&&!modoApp){/* se queda en la portada: un toque en «Abrir la app» */}
+ else if(desdeInicio&&ios&&!modoApp){/* se queda en la portada: un toque en «Abrir la app» */}
  else location.replace(APP);}
 else{document.getElementById('go').style.display='none';document.getElementById('msg').textContent='La app estará disponible muy pronto.';}
 </script>
