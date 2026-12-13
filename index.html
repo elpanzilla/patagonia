@@ -11,6 +11,9 @@
 <link rel="apple-touch-icon" href="logo-180.png">
 <link rel="apple-touch-icon-precomposed" href="logo-180.png">
 <meta name="apple-mobile-web-app-title" content="Patagonia">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#23292F">
 <link rel="manifest" href="manifest.webmanifest">
 <style>
@@ -36,10 +39,15 @@ a.btn{display:inline-block;margin-top:8px;padding:14px 26px;border-radius:14px;b
 <script>
 // Dirección /exec de la implementación de Apps Script. Vacía = aún sin configurar.
 var APP='https://script.google.com/macros/s/AKfycbzAwSjvGqsWCaU23qK7KXUogx-b5he8_L3gBOl4FhA6x9Xyf2w1VV71RnhPurW-JKU/exec';
-// ?instalar: no redirige y deja en la barra la dirección que usará el icono (?desde=inicio), que sí abre la app directamente.
+// ?instalar: no redirige y deja en la barra la dirección que usará el icono (?desde=inicio).
+// ?desde=inicio: abre la app solo si se ha lanzado desde el icono (modo app). Si no (p. ej. cuando el iPhone
+// carga la página por detrás para crear el icono), se queda aquí con el logo y el botón, para que el icono sea la P.
 var instalar=/[?&]instalar\b/.test(location.search);
+var desdeInicio=/[?&]desde=inicio\b/.test(location.search);
+var modoApp=false;try{modoApp=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: minimal-ui)').matches)}catch(e){}
 if(APP){document.getElementById('go').href=APP;
  if(instalar){document.getElementById('instalar').style.display='block';try{history.replaceState(null,'',location.pathname+'?desde=inicio')}catch(e){}}
+ else if(desdeInicio&&!modoApp){/* se queda en la portada: un toque en «Abrir la app» */}
  else location.replace(APP);}
 else{document.getElementById('go').style.display='none';document.getElementById('msg').textContent='La app estará disponible muy pronto.';}
 </script>
